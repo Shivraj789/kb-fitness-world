@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB Fitness World — Strength, Transformation & Membership</title>
+  <meta name="description" content="KB Fitness World — Book a free trial, explore Monthly, Quarterly & Yearly membership plans, and connect directly on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       KB FITNESS WORLD — SINGLE-FILE DESIGN SYSTEM
+       Obsidian Charcoal + Warm Chalk Contrast + Signal Ember Accent
+       ===================================================================== */
+    :root {
+      --bg: #0b0b0e;
+      --bg-2: #121216;
+      --surface: #17171d;
+      --surface-2: #1f1f27;
+      --paper: #f4f2ec;
+      --white: #ffffff;
+      --ink: #f6f4ef;
+      --muted: #9e9b93;
+      --ink-dark: #111114;
+      --muted-dark: #5c5a52;
+      --border: rgba(246, 244, 239, 0.11);
+      --border-strong: rgba(246, 244, 239, 0.22);
+      --border-light: rgba(17, 17, 20, 0.12);
+      --accent: #e84b27;
+      --accent-hover: #ff5e3a;
+      --accent-soft: rgba(232, 75, 39, 0.14);
+      --wa: #25d366;
+      --wa-dark: #1da851;
+      --wa-soft: rgba(37, 211, 102, 0.14);
+      --success: #22c55e;
+      --warning: #eab308;
+      --warning-soft: rgba(234, 179, 8, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --nav-h: 72px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 14px); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; }
+    svg { display: block; flex-shrink: 0; }
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    .text-accent { color: var(--accent); }
+    .hidden, [hidden] { display: none !important; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 0.94rem; padding: 12px 22px;
+      border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+      transition: transform .15s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-wa { background: var(--wa); color: #072110; font-weight: 700; }
+    .btn-wa:hover { background: #33e072; transform: translateY(-1px); }
+    .btn-dark { background: var(--ink-dark); color: #fff; }
+    .btn-dark:hover { background: #26262e; transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { background: rgba(255,255,255,.07); border-color: var(--ink); }
+    .btn-ghost { background: rgba(255,255,255,.05); border-color: var(--border); color: var(--ink); }
+    .btn-ghost:hover { background: rgba(255,255,255,.11); }
+    .btn-danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239,68,68,.3); }
+    .btn-danger:hover { background: rgba(239,68,68,.26); }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
+    .btn-xs { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-lg { padding: 14px 28px; font-size: 1rem; }
+    .btn-block { width: 100%; }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); display: inline-block; }
+    .status-dot.live { background: var(--success); box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 50;
+      background: rgba(11,11,14,.84); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--accent); color: #fff;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
+      display: grid; place-items: center; letter-spacing: 0.02em;
+    }
+    .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: 0.03em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    .brand-tag { display: block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color .15s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent; color: var(--ink);
+      place-items: center;
+    }
+    .mobile-drawer {
+      background: var(--bg-2); border-bottom: 1px solid var(--border);
+      padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .mobile-drawer a:not(.btn) { padding: 7px 0; font-weight: 500; color: var(--ink); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 92svh; display: flex; align-items: flex-end;
+      padding: calc(var(--nav-h) + 56px) 0 56px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 78% 28%, rgba(232,75,39,.26), transparent 62%),
+        radial-gradient(ellipse 60% 55% at 18% 85%, rgba(255,138,76,.10), transparent 60%),
+        linear-gradient(155deg, #16151a 0%, #0b0b0e 58%, #09090b 100%);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none; opacity: .26;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 10%, transparent 80%);
+    }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr); gap: 40px; align-items: end; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .eyebrow-bar { width: 26px; height: 2px; background: var(--accent); }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(3.3rem, 8.2vw, 6.6rem); line-height: 0.91; margin: 0 0 20px; letter-spacing: -0.015em;
+    }
+    .hero-lead { margin: 0 0 28px; max-width: 560px; font-size: clamp(1rem, 1.35vw, 1.12rem); color: rgba(246,244,239,.8); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .quick-channels { display: flex; flex-wrap: wrap; gap: 10px; }
+    .channel-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--ink);
+      transition: background .15s, border-color .15s;
+    }
+    .channel-pill:hover { background: rgba(255,255,255,.12); border-color: var(--border-strong); }
+    .channel-pill.wa { color: #6ef79f; border-color: rgba(37,211,102,.3); }
+
+    .hero-card {
+      background: rgba(23,23,29,.86); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 26px; backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .hero-card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+    .hero-card h2 { font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; margin: 0 0 12px; line-height: 1; }
+    .hero-info-list { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 0.88rem; color: rgba(246,244,239,.85); }
+    .hero-info-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .hero-info-list svg { width: 17px; height: 17px; color: var(--accent); margin-top: 2px; }
+    .hero-stats {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px; padding-top: 26px; border-top: 1px solid var(--border);
+    }
+    .stat strong { font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.4rem); display: block; line-height: 1; }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 88px 0; }
+    .section-paper { background: var(--paper); color: var(--ink-dark); }
+    .section-alt { background: var(--bg-2); border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+    .section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 0.96; text-transform: uppercase; margin: 0; }
+    .section-desc { margin: 0; max-width: 440px; color: var(--muted); font-size: 0.96rem; }
+    .center-head { text-align: center; margin-bottom: 42px; }
+    .center-head .section-desc { margin: 12px auto 0; max-width: 560px; color: var(--muted-dark); }
+
+    /* ---------- Programs ---------- */
+    .programs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .program-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 24px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .program-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .program-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .program-card h3 { font-family: var(--font-display); font-size: 1.6rem; text-transform: uppercase; margin: 0; line-height: 1.04; }
+    .program-card p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    /* ---------- Pricing (Light Paper Band) ---------- */
+    .cycle-toggle {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+      background: rgba(17,17,20,.08); padding: 5px; border-radius: 999px; margin-top: 26px;
+    }
+    .cycle-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: none; background: transparent; color: var(--muted-dark);
+      font-weight: 600; font-size: 0.9rem; padding: 10px 18px; border-radius: 999px;
+      transition: background .16s, color .16s;
+    }
+    .cycle-btn.active { background: var(--ink-dark); color: #fff; box-shadow: 0 6px 16px rgba(17,17,20,.18); }
+    .cycle-tag {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    }
+    .cycle-btn.active .cycle-tag { background: var(--accent); color: #fff; }
+    .cycle-note { margin: 12px 0 0; font-size: 0.88rem; color: var(--muted-dark); font-weight: 500; }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .plan-card {
+      position: relative; background: var(--white); color: var(--ink-dark);
+      border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+      padding: 30px 26px; display: flex; flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .plan-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17,17,20,.09); }
+    .plan-card.popular { background: var(--ink-dark); color: var(--ink); border-color: var(--ink-dark); box-shadow: 0 24px 52px rgba(17,17,20,.22); }
+    .plan-card.selected { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .popular-pill {
+      position: absolute; top: -12px; left: 26px;
+      background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px;
+    }
+    .plan-card h3 { font-family: var(--font-display); font-size: 1.95rem; text-transform: uppercase; margin: 0 0 6px; line-height: 1; }
+    .plan-tagline { margin: 0 0 20px; font-size: 0.9rem; color: var(--muted-dark); min-height: 42px; }
+    .plan-card.popular .plan-tagline { color: var(--muted); }
+    .plan-price-row { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border-light); }
+    .plan-card.popular .plan-price-row { border-bottom-color: var(--border); }
+    .plan-price { font-family: var(--font-display); font-size: 3.1rem; font-weight: 800; line-height: 0.95; }
+    .plan-unit { font-size: 0.92rem; font-weight: 600; color: var(--muted-dark); margin-left: 4px; }
+    .plan-card.popular .plan-unit { color: var(--muted); }
+    .plan-meta-line { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted-dark); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .plan-card.popular .plan-meta-line { color: var(--muted); }
+    .save-chip { background: rgba(34,197,94,.16); color: #15803d; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .plan-card.popular .save-chip { color: #4ade80; }
+    .plan-features { list-style: none; padding: 0; margin: 0 0 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; font-size: 0.9rem; }
+    .plan-features li { display: flex; gap: 9px; align-items: flex-start; }
+    .plan-features svg { width: 16px; height: 16px; color: var(--accent); margin-top: 3px; }
+
+    /* ---------- Booking & Intake Form ---------- */
+    .form-layout { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.88fr); gap: 26px; align-items: start; }
+    .form-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 22px;
+    }
+    .form-section-title {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; text-transform: uppercase;
+      margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .step-badge {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.98rem; display: grid; place-items: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .full-col { grid-column: 1 / -1; }
+    .field label, .field-label { display: block; font-size: 0.82rem; font-weight: 600; color: rgba(246,244,239,.9); margin-bottom: 7px; }
+    .req { color: var(--accent); }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="date"], input[type="password"], input[type="url"], input[type="search"], select, textarea {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); color: var(--ink); padding: 11px 13px; font-size: 0.92rem;
+      color-scheme: dark; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .err-msg { color: #f87171; font-size: 0.78rem; margin: 5px 0 0; }
+    .err-msg:empty { display: none; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .choice-card {
+      border: 1px solid var(--border); background: var(--bg-2); color: var(--ink);
+      border-radius: var(--radius-sm); padding: 11px 12px; font-size: 0.84rem; font-weight: 600;
+      text-align: left; transition: all .15s;
+    }
+    .choice-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .choice-card.active { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+    .choice-card small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--bg-2); color: var(--muted);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 500; transition: all .15s;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--border-strong); }
+    .chip.active { background: var(--ink); color: var(--ink-dark); border-color: var(--ink); font-weight: 600; }
+
+    /* Live Summary Side Card */
+    .summary-box {
+      position: sticky; top: calc(var(--nav-h) + 22px);
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow);
+    }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .summary-top span:first-child { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .badge-cycle { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px; }
+    .summary-plan { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .summary-plan h3 { font-family: var(--font-display); font-size: 1.85rem; text-transform: uppercase; margin: 0 0 4px; line-height: 1; }
+    .summary-plan p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .summary-price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .summary-rows { padding: 14px 0; display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; border-bottom: 1px solid var(--border); }
+    .sum-row { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
+    .sum-row strong { color: var(--ink); text-align: right; }
+    .sum-row.save strong { color: var(--success); }
+    .db-status-bar {
+      margin-top: 16px; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted);
+    }
+
+    /* Success Card after Submit */
+    .success-box {
+      background: var(--surface); border: 1px solid rgba(37,211,102,.45);
+      border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;
+    }
+    .success-box h3 { font-family: var(--font-display); font-size: 2.1rem; text-transform: uppercase; margin: 0 0 8px; line-height: 1; }
+    .success-meta {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 16px; margin: 20px 0;
+    }
+    .success-meta span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .success-meta strong { font-size: 0.94rem; }
+    .wa-preview {
+      background: rgba(37,211,102,.07); border: 1px solid rgba(37,211,102,.25);
+      border-radius: var(--radius-sm); padding: 14px; font-size: 0.85rem; white-space: pre-wrap;
+      color: rgba(246,244,239,.9); margin-bottom: 18px;
+    }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- Contact & Map Band ---------- */
+    .contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .contact-tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 22px; display: flex; flex-direction: column; gap: 8px;
+      transition: transform .18s, border-color .18s;
+    }
+    .contact-tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .contact-tile.wa-tile:hover { border-color: var(--wa); }
+    .tile-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
+    .wa-tile .tile-icon { background: var(--wa-soft); color: var(--wa); }
+    .contact-tile strong { font-size: 1rem; }
+    .contact-tile span { font-size: 0.84rem; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .footer { background: #070709; border-top: 1px solid var(--border); padding: 48px 0 28px; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--border); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- Owner Dashboard Overlay ---------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(6px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .pin-card {
+      width: min(410px, 100%); background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 30px; text-align: center; box-shadow: var(--shadow);
+    }
+    .pin-card h2 { font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; margin: 0 0 8px; }
+    .pin-card p { margin: 0 0 20px; font-size: 0.9rem; color: var(--muted); }
+    .pin-input {
+      text-align: center; font-size: 1.8rem !important; letter-spacing: 0.45em;
+      font-weight: 800; padding: 14px !important; margin-bottom: 12px;
+    }
+    .pin-hint { font-size: 0.78rem; color: var(--muted); margin-top: 14px; }
+
+    .dashboard-shell {
+      position: fixed; inset: 0; z-index: 110; background: var(--bg);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .dash-header {
+      padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-2);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .dash-title-wrap { display: flex; align-items: center; gap: 14px; }
+    .dash-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1; }
+    .dash-badge {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--muted);
+    }
+    .dash-tabs { display: flex; gap: 6px; padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--bg-2); overflow-x: auto; }
+    .dash-tab {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-weight: 600; font-size: 0.88rem; padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .dash-tab.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(232,75,39,.3); }
+    .dash-body { flex: 1; overflow-y: auto; padding: 22px 24px 48px; }
+    .dash-container { width: min(1240px, 100%); margin: 0 auto; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px;
+    }
+    .kpi span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+    .kpi strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+    .kpi.warn strong { color: var(--warning); }
+    .kpi.danger strong { color: #f87171; }
+    .kpi.good strong { color: var(--success); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .toolbar input[type="search"] { flex: 1 1 220px; padding: 9px 12px; }
+    .toolbar select { width: auto; padding: 9px 12px; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.86rem; vertical-align: middle; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: rgba(255,255,255,.02); }
+    tr:last-child td { border-bottom: none; }
+    .cell-main { font-weight: 700; display: block; }
+    .cell-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill-active { background: rgba(34,197,94,.16); color: #4ade80; }
+    .pill-soon { background: var(--warning-soft); color: #fde047; }
+    .pill-expired { background: var(--danger-soft); color: #fca5a5; }
+    .pill-due { background: rgba(232,75,39,.18); color: #fb923c; }
+    .pill-cycle { background: rgba(255,255,255,.08); color: var(--ink); text-transform: capitalize; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; margin-bottom: 18px; }
+    .panel-card h3 { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin: 0 0 8px; }
+    .panel-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .notice-box {
+      padding: 13px 15px; border-radius: var(--radius-sm);
+      background: rgba(234,179,8,.1); border: 1px solid rgba(234,179,8,.3);
+      font-size: 0.84rem; color: #fef08a; margin-bottom: 18px;
+    }
+
+    /* Inner Member Form Modal */
+    .sub-modal-card {
+      width: min(620px, 100%); max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow);
+    }
+    .sub-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .sub-modal-head h3 { font-family: var(--font-display); font-size: 1.7rem; text-transform: uppercase; margin: 0; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; left: auto; transform: none;
+      background: #1d1d24; color: #fff; border: 1px solid var(--border-strong);
+      padding: 11px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: var(--shadow); z-index: 200; max-width: calc(100vw - 32px);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .hero-inner, .form-layout { grid-template-columns: 1fr; }
+      .summary-box { position: static; }
+      .programs-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .success-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-toggle { display: grid; }
+    }
+    @media (max-width: 720px) {
+      .section { padding: 66px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero-stats, .programs-grid, .plans-grid, .contact-grid, .grid-2, .choice-grid, .kpi-grid, .success-meta { grid-template-columns: 1fr; }
+      .cycle-toggle { border-radius: var(--radius-md); }
+      .form-box { padding: 20px; }
+      .dash-header, .dash-tabs, .dash-body { padding-left: 14px; padding-right: 14px; }
+      .toast { left: 50%; right: auto; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="header" id="top">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="KB Fitness World">
+        <span class="brand-mark">KB</span>
+        <span>
+          <span class="brand-name" id="brandNameNav">KB Fitness World</span>
+          <span class="brand-tag" id="brandTagNav">Strength · Transformation</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#programs">Programs</a>
+        <a href="#plans">Plans</a>
+        <a href="#trial">Free Trial</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="navOwnerBtn">
+          <span class="status-dot" id="navDbDot"></span>
+          <span>Owner Dashboard</span>
+        </button>
+        <a href="#trial" class="btn btn-primary btn-sm">Book Free Trial</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer hidden" id="mobileDrawer">
+      <a href="#programs">Programs</a>
+      <a href="#plans">Membership Plans</a>
+      <a href="#trial">Book Free Trial</a>
+      <a href="#contact">Contact & Location</a>
+      <a href="#trial" class="btn btn-primary">Book Free Trial</a>
+      <button type="button" class="btn btn-outline" id="mobileOwnerBtn">Owner Dashboard Demo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-bar"></span><span id="heroEyebrow">Open Daily · Personal Coaching & Modern Equipment</span></p>
+          <h1>Stronger Every <span class="text-accent">Single Day.</span></h1>
+          <p class="hero-lead" id="heroLead">
+            Tell us your fitness goal and train on a plan that fits you — Monthly flexibility,
+            Quarterly transformation, or Yearly best value. Instant WhatsApp booking &amp; automated reminders built in.
+          </p>
+          <div class="hero-cta">
+            <a href="#trial" class="btn btn-primary btn-lg">Book Free Trial</a>
+            <a href="#plans" class="btn btn-outline btn-lg">View Plans &amp; Pricing</a>
+          </div>
+          <div class="quick-channels">
+            <a class="channel-pill wa" id="heroWaLink" href="#" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zm-8.46 18.35h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.9 9.9 0 01-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.9-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="channel-pill" id="heroCallLink" href="#">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <span>Call Now</span>
+            </a>
+            <a class="channel-pill" id="heroInstaLink" href="#" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a class="channel-pill" id="heroMapsLink" href="#" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="hero-card-label">Club Details</p>
+          <h2 id="heroCardName">KB Fitness World</h2>
+          <ul class="hero-info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroAddress">Loading address...</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="heroTiming">Loading timings...</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <span id="heroPhone">Loading phone...</span>
+            </li>
+          </ul>
+          <a href="#trial" class="btn btn-primary btn-block">Claim Free Trial Pass</a>
+        </aside>
+
+        <div class="hero-stats">
+          <div class="stat"><strong>6,500+</strong><span>Sq Ft Modern Floor</span></div>
+          <div class="stat"><strong>300+</strong><span>Active Members</span></div>
+          <div class="stat"><strong>3 Cycles</strong><span>Monthly · Quarterly · Yearly</span></div>
+          <div class="stat"><strong>1-Click</strong><span>WhatsApp Lead &amp; Reminders</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROGRAMS ============================ -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What We Offer</p>
+            <h2 class="section-title">Training Programs</h2>
+          </div>
+          <p class="section-desc">Choose what you want to train for — we will pre-select your goal inside the trial &amp; membership form.</p>
+        </div>
+        <div class="programs-grid" id="programsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ PLANS (LIGHT CONTRAST) ============================ -->
+    <section class="section section-paper" id="plans">
+      <div class="container">
+        <div class="center-head">
+          <p class="eyebrow">Membership Plans</p>
+          <h2 class="section-title" style="color:var(--ink-dark)">Monthly, Quarterly &amp; Yearly</h2>
+          <p class="section-desc">Compare flexible Monthly access, accountability-focused Quarterly plans, or best-value Yearly subscriptions. Zero hidden charges.</p>
+          <div class="cycle-toggle" role="radiogroup" aria-label="Billing Cycle">
+            <button type="button" class="cycle-btn" data-cycle="monthly">Monthly</button>
+            <button type="button" class="cycle-btn active" data-cycle="quarterly">Quarterly <span class="cycle-tag">Save</span></button>
+            <button type="button" class="cycle-btn" data-cycle="yearly">Yearly <span class="cycle-tag">Best Value</span></button>
+          </div>
+          <p class="cycle-note" id="cycleNote">Billed every 3 months</p>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ FREE TRIAL & GOAL FORM ============================ -->
+    <section class="section" id="trial">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Free Trial &amp; Membership Form</p>
+            <h2 class="section-title">Tell Us What You Want</h2>
+          </div>
+          <p class="section-desc">Submit your goals &amp; preferred plan. Your lead saves instantly and generates a ready-to-send WhatsApp message.</p>
+        </div>
+
+        <!-- Success Box -->
+        <div class="success-box hidden" id="successBox">
+          <p class="eyebrow" style="color:var(--wa)">Lead Saved · Ready on WhatsApp</p>
+          <h3>You're booked, <span id="succName">Athlete</span>!</h3>
+          <p style="margin:0;color:var(--muted)" id="succModeText">Saved to browser storage (demo mode) and visible in Owner Dashboard right now.</p>
+          <div class="success-meta" id="succMeta"></div>
+          <div class="wa-preview" id="waPreview"></div>
+          <div class="success-actions">
+            <a class="btn btn-wa btn-lg" id="sendWaBtn" href="#" target="_blank" rel="noopener">
+              Send Message on WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline" id="openDashAfterSubmit">Open Owner Dashboard</button>
+            <button type="button" class="btn btn-ghost" id="resetFormBtn">Book Another</button>
+          </div>
+        </div>
+
+        <div class="form-layout" id="formLayout">
+          <form class="form-box" id="leadForm" novalidate>
+            <!-- 01 Personal -->
+            <div>
+              <h3 class="form-section-title"><span class="step-badge">01</span> Your Details</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fName">Full Name <span class="req">*</span></label>
+                  <input id="fName" type="text" placeholder="Rahul Sharma" required />
+                  <p class="err-msg" id="errName"></p>
+                </div>
+                <div class="field">
+                  <label for="fPhone">Phone / WhatsApp <span class="req">*</span></label>
+                  <input id="fPhone" type="tel" placeholder="9876543210" required />
+                  <p class="err-msg" id="errPhone"></p>
+                </div>
+                <div class="field">
+                  <label for="fEmail">Email <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                  <input id="fEmail" type="email" placeholder="rahul@example.com" />
+                </div>
+                <div class="field">
+                  <label for="fType">Request Type</label>
+                  <select id="fType">
+                    <option value="Free Trial">Free Trial Session</option>
+                    <option value="Membership">Join Membership Plan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fBatch">Preferred Batch / Time</label>
+                  <select id="fBatch">
+                    <option value="Morning (5–9 AM)">Morning (5–9 AM)</option>
+                    <option value="Mid-Morning (9 AM–12 PM)">Mid-Morning (9 AM–12 PM)</option>
+                    <option value="Evening (4–8 PM)" selected>Evening (4–8 PM)</option>
+                    <option value="Late Evening (8–10 PM)">Late Evening (8–10 PM)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fStart">Preferred Start Date</label>
+                  <input id="fStart" type="date" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 What they want -->
+            <div>
+              <h3 class="form-section-title"><span class="step-badge">02</span> What You Want (Goals &amp; Programs)</h3>
+              <div style="margin-bottom:16px">
+                <span class="field-label">Primary Goal <span class="req">*</span></span>
+                <div class="choice-grid" id="goalChoices"></div>
+              </div>
+              <div style="margin-bottom:16px">
+                <span class="field-label">Interested Programs <span style="color:var(--muted);font-weight:400">(pick any)</span></span>
+                <div class="chip-wrap" id="programChips"></div>
+              </div>
+              <div class="field">
+                <label for="fNotes">Specific Goals, Experience, or Injuries</label>
+                <textarea id="fNotes" rows="3" placeholder="e.g. Want to lose 8 kg in 3 months, beginner to weights, need diet guidance..."></textarea>
+              </div>
+            </div>
+
+            <!-- 03 Plan & Billing Cycle -->
+            <div>
+              <h3 class="form-section-title"><span class="step-badge">03</span> Subscription Plan &amp; Billing Cycle</h3>
+              <div style="margin-bottom:14px">
+                <span class="field-label">Billing Cycle</span>
+                <div class="choice-grid" id="formCycleChoices"></div>
+              </div>
+              <div>
+                <span class="field-label">Select Membership Plan</span>
+                <div class="choice-grid" id="formPlanChoices"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitLeadBtn">
+              Submit &amp; Generate WhatsApp Message
+            </button>
+          </form>
+
+          <!-- Sticky Summary -->
+          <aside class="summary-box">
+            <div class="summary-top">
+              <span>Live Selection</span>
+              <span class="badge-cycle" id="sumCycleBadge">Quarterly</span>
+            </div>
+            <div class="summary-plan">
+              <div>
+                <h3 id="sumPlanName">Pro Transformation</h3>
+                <p id="sumMonthlyEq">Effective rate</p>
+              </div>
+              <div class="summary-price" id="sumPrice">₹0</div>
+            </div>
+            <div class="summary-rows">
+              <div class="sum-row"><span>Goal</span><strong id="sumGoal">Weight Loss</strong></div>
+              <div class="sum-row"><span>Programs</span><strong id="sumPrograms">—</strong></div>
+              <div class="sum-row"><span>Batch</span><strong id="sumBatch">Evening (4–8 PM)</strong></div>
+              <div class="sum-row"><span>Estimated Expiry</span><strong id="sumExpiry">—</strong></div>
+              <div class="sum-row save" id="sumSaveRow"><span>Savings vs Monthly</span><strong id="sumSavings">₹0</strong></div>
+            </div>
+            <div class="db-status-bar">
+              <span class="status-dot" id="formDbDot"></span>
+              <span id="formDbText">Demo Storage (localStorage) · Supabase Ready</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Visit Or Reach Us</p>
+            <h2 class="section-title">Quick Connect</h2>
+          </div>
+          <p class="section-desc" id="contactDesc">Drop by for a tour or tap any channel below to talk to our front desk instantly.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-tile wa-tile" id="cWa" href="#" target="_blank" rel="noopener">
+            <div class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zm-8.46 18.35h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.9 9.9 0 01-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.9-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg></div>
+            <strong>WhatsApp Chat</strong>
+            <span id="cWaText">Instant reply &amp; trial confirmation</span>
+          </a>
+          <a class="contact-tile" id="cCall" href="#">
+            <div class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <strong>Call Gym Desk</strong>
+            <span id="cCallText">+91 98765 43210</span>
+          </a>
+          <a class="contact-tile" id="cInsta" href="#" target="_blank" rel="noopener">
+            <div class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <strong>Instagram</strong>
+            <span>Transformations, reels &amp; updates</span>
+          </a>
+          <a class="contact-tile" id="cMaps" href="#" target="_blank" rel="noopener">
+            <div class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <strong>Google Maps</strong>
+            <span id="cMapsText">Get directions to our floor</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <span class="brand-mark">KB</span>
+          <span>
+            <span class="brand-name" id="footerBrand">KB Fitness World</span>
+            <span class="brand-tag" id="footerTiming">Mon–Sun · 5:30 AM – 10:00 PM</span>
+          </span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button type="button" class="btn btn-outline btn-sm" id="footerOwnerBtn">Owner Dashboard Demo</button>
+          <a href="#trial" class="btn btn-primary btn-sm">Book Free Trial</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopy">© 2026 KB Fitness World. All rights reserved.</span>
+        <span>Demo Mode: Browser localStorage · Upgradeable to Supabase Postgres</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ PIN / STAFF LOGIN MODAL ============================ -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-card">
+      <p class="eyebrow" style="justify-content:center">Restricted Access</p>
+      <h2 id="pinTitle">Owner Dashboard</h2>
+      <p>Sign in with your Supabase staff account for live synced data, or unlock local Demo Mode with PIN.</p>
+
+      <div style="display:flex;gap:6px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px;margin-bottom:18px" id="authModeTabs">
+        <button type="button" class="dash-tab active" data-auth-mode="pin" style="flex:1;padding:7px 10px">Demo PIN</button>
+        <button type="button" class="dash-tab" data-auth-mode="staff" style="flex:1;padding:7px 10px">Supabase Staff</button>
+      </div>
+
+      <form id="pinForm">
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" required />
+        <p class="err-msg" id="pinError" style="margin-bottom:10px"></p>
+        <div style="display:flex;gap:10px">
+          <button type="button" class="btn btn-ghost btn-block" id="pinCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-block">Unlock Demo</button>
+        </div>
+        <p class="pin-hint">Current Demo PIN: <strong style="color:var(--ink)" id="pinHintVal">1234</strong> (edit inside <code>CONFIG</code>)</p>
+      </form>
+
+      <form id="staffLoginForm" class="hidden" style="display:flex;flex-direction:column;gap:10px;text-align:left">
+        <div class="field">
+          <label for="staffEmail">Staff Email</label>
+          <input id="staffEmail" type="email" placeholder="owner@kbfitnessworld.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="staffPassword">Password</label>
+          <input id="staffPassword" type="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <p class="err-msg" id="staffLoginError"></p>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button type="button" class="btn btn-ghost btn-block" id="staffCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-block" id="staffLoginBtn">Sign In</button>
+        </div>
+        <p class="pin-hint" style="text-align:center">Create a staff user in Supabase → Authentication → Users.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ OWNER DASHBOARD ============================ -->
+  <div class="dashboard-shell hidden" id="dashboardShell" role="dialog" aria-modal="true" aria-label="Owner Dashboard">
+    <div class="dash-header">
+      <div class="dash-title-wrap">
+        <h2 class="dash-title">Owner Dashboard</h2>
+        <span class="dash-badge"><span class="status-dot" id="dashDbDot"></span><span id="dashDbLabel">localStorage Demo</span></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="addMemberBtn">+ Add Member</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="staffSignOutBtn">Sign Out</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeDashBtn">Back to Website</button>
+      </div>
+    </div>
+
+    <div class="dash-tabs" role="tablist">
+      <button type="button" class="dash-tab active" data-tab="members">Members &amp; Expiry</button>
+      <button type="button" class="dash-tab" data-tab="leads">Trial Leads</button>
+      <button type="button" class="dash-tab" data-tab="export">Export &amp; Supabase</button>
+    </div>
+
+    <div class="dash-body">
+      <div class="dash-container">
+        <!-- Storage Notice -->
+        <div class="notice-box" id="dashNotice">
+          <strong>Demo Storage Active:</strong> Members and trial leads are currently saved in this browser's <code>localStorage</code>. For live multi-device sync, connect your <strong>Supabase</strong> URL &amp; anon key under <em>Export &amp; Supabase</em> (or inside <code>CONFIG</code>).
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="dashKpis"></div>
+
+        <!-- TAB 1: MEMBERS -->
+        <div id="tabMembers">
+          <div class="toolbar">
+            <input type="search" id="memberSearch" placeholder="Search member name, phone, plan..." />
+            <select id="memberFilter">
+              <option value="all">All Members</option>
+              <option value="active">Active</option>
+              <option value="soon">Expiring in 7 Days</option>
+              <option value="expired">Expired</option>
+              <option value="due">Fees Due / Partial</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportMembersBtnTop">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Plan &amp; Cycle</th>
+                  <th>Fee &amp; Status</th>
+                  <th>Expiry Tracker</th>
+                  <th>Actions / WhatsApp Reminder</th>
+                </tr>
+              </thead>
+              <tbody id="membersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: TRIAL LEADS -->
+        <div id="tabLeads" class="hidden">
+          <div class="toolbar">
+            <input type="search" id="leadSearch" placeholder="Search lead name, phone, goal..." />
+            <select id="leadFilter">
+              <option value="all">All Leads</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Trial Done">Trial Done</option>
+              <option value="Joined">Joined</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportLeadsBtnTop">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lead</th>
+                  <th>Goal &amp; Programs</th>
+                  <th>Selected Plan</th>
+                  <th>Batch / Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: EXPORT & SUPABASE -->
+        <div id="tabExport" class="hidden">
+          <div class="grid-2" style="align-items:start">
+            <div class="panel-card">
+              <h3>CSV Exports &amp; Demo Controls</h3>
+              <p>Download clean spreadsheet backups of your members and trial leads, or reload sample data for client demos.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <button type="button" class="btn btn-primary btn-sm" id="exportMembersBtn">Export Members CSV</button>
+                <button type="button" class="btn btn-outline btn-sm" id="exportLeadsBtn">Export Leads CSV</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="seedDemoBtn">Restore Sample Data</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3>Connect Supabase (Live Multi-Device DB)</h3>
+              <p>Optional upgrade: add your Supabase Project URL and public <code>anon</code> key to sync leads &amp; members across phones and laptops.</p>
+              <form id="sbForm" style="display:flex;flex-direction:column;gap:10px">
+                <input id="sbUrlInput" type="url" placeholder="https://your-project.supabase.co" />
+                <textarea id="sbKeyInput" rows="2" placeholder="Your public anon key..."></textarea>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <button type="submit" class="btn btn-primary btn-sm">Save &amp; Connect</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="sbClearBtn">Use localStorage</button>
+                </div>
+                <p id="sbMsg" style="margin:2px 0 0;font-size:0.82rem;color:var(--success)"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ ADD/EDIT MEMBER MODAL ============================ -->
+  <div class="modal-backdrop hidden" id="memberModal" role="dialog" aria-modal="true" style="z-index:130">
+    <div class="sub-modal-card">
+      <div class="sub-modal-head">
+        <h3 id="memberModalTitle">Add Member</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="closeMemberModalBtn">Close</button>
+      </div>
+      <form id="memberForm" class="grid-2">
+        <input type="hidden" id="mId" />
+        <div class="field">
+          <label for="mName">Full Name <span class="req">*</span></label>
+          <input id="mName" type="text" required placeholder="Amit Verma" />
+        </div>
+        <div class="field">
+          <label for="mPhone">Phone / WhatsApp <span class="req">*</span></label>
+          <input id="mPhone" type="tel" required placeholder="9876543210" />
+        </div>
+        <div class="field">
+          <label for="mPlan">Membership Plan</label>
+          <select id="mPlan"></select>
+        </div>
+        <div class="field">
+          <label for="mCycle">Billing Cycle</label>
+          <select id="mCycle">
+            <option value="monthly">Monthly (1 month)</option>
+            <option value="quarterly">Quarterly (3 months)</option>
+            <option value="yearly">Yearly (12 months)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mAmount">Fee Amount</label>
+          <input id="mAmount" type="number" min="0" required />
+        </div>
+        <div class="field">
+          <label for="mPayment">Payment Status</label>
+          <select id="mPayment">
+            <option value="Paid">Paid</option>
+            <option value="Due">Due</option>
+            <option value="Partial">Partial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mJoin">Join / Start Date</label>
+          <input id="mJoin" type="date" required />
+        </div>
+        <div class="field">
+          <label for="mExpiry">Expiry Date <span style="color:var(--muted);font-weight:400">(auto-filled)</span></label>
+          <input id="mExpiry" type="date" required />
+        </div>
+        <div class="field full-col">
+          <label for="mGoal">Fitness Goal / Notes</label>
+          <input id="mGoal" type="text" placeholder="Weight loss, muscle gain, PT notes..." />
+        </div>
+        <div class="full-col" style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
+          <button type="button" class="btn btn-ghost" id="cancelMemberBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       CONFIG — DEVELOPER SIRF IS SECTION KO EDIT KARE
+       ===================================================================== */
+    const CONFIG = {
+      GYM_NAME: 'KB Fitness World',
+      TAGLINE: 'Strength · Transformation',
+      CITY_EYEBROW: 'Open Daily · Personal Coaching & Modern Equipment',
+      ADDRESS: 'Main Road, Near City Plaza, Sector 12',
+      TIMINGS: 'Mon–Sun: 5:30 AM – 10:00 PM',
+
+      // Phone & WhatsApp (country code + digits without + or spaces for WHATSAPP_NUMBER)
+      PHONE_DISPLAY: '+91 98765 43210',
+      PHONE_TEL: '+919876543210',
+      WHATSAPP_NUMBER: '919876543210',
+
+      INSTAGRAM_URL: 'https://instagram.com/kbfitnessworld',
+      GOOGLE_MAPS_URL: 'https://maps.google.com/?q=KB+Fitness+World',
+
+      CURRENCY_SYMBOL: '₹',
+
+      // Owner Dashboard Demo PIN
+      OWNER_PIN: '1234',
+
+      // Live Supabase Connection (public publishable key — safe for browser)
+      // Security: Never paste your `service_role` / secret key here.
+      SUPABASE_URL: 'https://qjlmmhowvjtifyuazuje.supabase.co',
+      SUPABASE_ANON_KEY: 'sb_publishable_BuBZ9P0zVkKBeQzNOV-VTQ_zVXTlAHa',
+
+      // Programs shown on the website
+      PROGRAMS: [
+        { num: '01', title: 'Weight Loss & HIIT', goal: 'Weight Loss', desc: 'High-energy conditioning, fat-burn circuits, and weekly body-composition check-ins.' },
+        { num: '02', title: 'Muscle & Strength', goal: 'Muscle Gain', desc: 'Heavy racks, calibrated plates, and progressive hypertrophy splits coached on the floor.' },
+        { num: '03', title: 'Personal Coaching', goal: 'Personal Training', desc: 'Dedicated 1-on-1 training, form correction, custom workouts, and diet accountability.' },
+        { num: '04', title: 'Cardio & Endurance', goal: 'General Fitness', desc: 'Modern treadmills, rowing, functional turf lanes, and stamina programming for all levels.' },
+      ],
+
+      GOALS: [
+        'Weight Loss',
+        'Muscle Gain',
+        'Strength & Power',
+        'General Fitness',
+        'Personal Training',
+        'Stamina & Cardio',
+      ],
+
+      PROGRAM_CHIPS: [
+        'Strength Training',
+        'Cardio Floor',
+        'HIIT / Fat Loss',
+        'CrossFit / Functional',
+        'Personal Training (1:1)',
+        'Diet & Nutrition Plan',
+      ],
+
+      // Membership Plans (Monthly / Quarterly / Yearly)
+      PLANS: [
+        {
+          id: 'basic',
+          name: 'Classic Floor',
+          tagline: 'Full gym access for self-driven lifters and cardio workouts.',
+          popular: false,
+          prices: { monthly: 1200, quarterly: 3199, yearly: 10999 },
+          features: [
+            'Full strength & free-weights floor access',
+            'Modern cardio zone (treadmills, cycles, ellipticals)',
+            'Locker room & clean drinking water',
+            'General floor trainer guidance',
+          ],
+        },
+        {
+          id: 'pro',
+          name: 'Pro Transformation',
+          tagline: 'Structured training, body analysis & diet templates for fast results.',
+          popular: true,
+          prices: { monthly: 2000, quarterly: 5299, yearly: 17999 },
+          features: [
+            'Everything in Classic Floor',
+            'HIIT, functional & group conditioning batches',
+            'Monthly body progress & measurement check-in',
+            'Custom workout split & starter diet chart',
+            'Priority WhatsApp support & renewal tracking',
+          ],
+        },
+        {
+          id: 'vip',
+          name: 'Personal Training VIP',
+          tagline: '1-on-1 dedicated coach, tailored nutrition & fastest transformation.',
+          popular: false,
+          prices: { monthly: 5500, quarterly: 14999, yearly: 51999 },
+          features: [
+            'Everything in Pro Transformation',
+            'Dedicated 1-on-1 personal trainer sessions',
+            'Weekly diet & macro adjustments',
+            'Injury-safe technique & mobility coaching',
+            'Flexible batch booking & direct coach WhatsApp',
+          ],
+        },
+      ],
+    };
+
+    /* =====================================================================
+       STORAGE KEYS & CONSTANTS
+       ===================================================================== */
+    const STORAGE = {
+      members: 'kb_fitness_members_v1',
+      leads: 'kb_fitness_leads_v1',
+      sb: 'kb_fitness_supabase_v1',
+    };
+
+    const CYCLES = {
+      monthly: { id: 'monthly', label: 'Monthly', short: '/mo', months: 1, note: 'Flexible month-to-month billing' },
+      quarterly: { id: 'quarterly', label: 'Quarterly', short: '/qtr', months: 3, note: 'Billed every 3 months · Great for transformation goals' },
+      yearly: { id: 'yearly', label: 'Yearly', short: '/yr', months: 12, note: 'Billed once a year · Maximum savings locked in' },
+    };
+
+    const state = {
+      billingCycle: 'quarterly',
+      selectedPlanId: 'pro',
+      selectedGoal: 'Weight Loss',
+      selectedPrograms: ['Strength Training', 'HIIT / Fat Loss'],
+      members: [],
+      leads: [],
+      dashUnlocked: false,
+      activeTab: 'members',
+      sbClient: null,
+      sbMode: false,
+      sbSession: null,
+      dashMode: 'pin',
+    };
+
+    /* =====================================================================
+       HELPERS
+       ===================================================================== */
+    const $ = (id) => document.getElementById(id);
+    const fmtMoney = (n) => `${CONFIG.CURRENCY_SYMBOL}${Number(n || 0).toLocaleString('en-IN')}`;
+    const todayISO = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+    const addMonthsISO = (iso, months) => {
+      const [y, m, d] = (iso || todayISO()).split('-').map(Number);
+      const tMonth = (m - 1) + months;
+      const tYear = y + Math.floor(tMonth / 12);
+      const finalM = ((tMonth % 12) + 12) % 12;
+      const maxDay = new Date(tYear, finalM + 1, 0).getDate();
+      return `${tYear}-${String(finalM + 1).padStart(2, '0')}-${String(Math.min(d, maxDay)).padStart(2, '0')}`;
+    };
+    const daysUntil = (iso) => {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = (iso || todayISO()).split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      return Math.round((target - start) / 86400000);
+    };
+    const fmtDate = (iso) => {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-').map(Number);
+      if (!y || !m || !d) return iso;
+      return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    };
+    const cleanPhone = (p) => {
+      const digits = String(p || '').replace(/\D/g, '');
+      if (digits.length === 10) return `91${digits}`;
+      return digits;
+    };
+    const waUrl = (phone, msg) => `https://wa.me/${cleanPhone(phone)}?text=${encodeURIComponent(msg)}`;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    let toastTimer;
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function getPlan(id) {
+      return CONFIG.PLANS.find((p) => p.id === id) || CONFIG.PLANS[0];
+    }
+
+    /* =====================================================================
+       SUPABASE OPTIONAL ADAPTER (falls back seamlessly to localStorage)
+       ===================================================================== */
+    function getSbConfig() {
+      if (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY) {
+        return { url: CONFIG.SUPABASE_URL.trim().replace(/\/+$/, ''), key: CONFIG.SUPABASE_ANON_KEY.trim(), source: 'CONFIG' };
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE.sb) || 'null');
+        if (saved && saved.url && saved.key) return { ...saved, source: 'browser' };
+      } catch {}
+      return null;
+    }
+
+    async function initSupabase() {
+      const cfg = getSbConfig();
+      if (!cfg) {
+        state.sbClient = null;
+        state.sbMode = false;
+        state.sbSession = null;
+        updateDbBadges();
+        return;
+      }
+      try {
+        const mod = await import('https://esm.sh/@supabase/supabase-js@2');
+        state.sbClient = mod.createClient(cfg.url, cfg.key, {
+          auth: { persistSession: true, autoRefreshToken: true },
+        });
+        state.sbMode = true;
+        const { data } = await state.sbClient.auth.getSession();
+        state.sbSession = data?.session || null;
+        if (state.sbSession) state.dashMode = 'staff';
+      } catch (err) {
+        console.warn('Supabase init failed, using localStorage:', err);
+        state.sbClient = null;
+        state.sbMode = false;
+        state.sbSession = null;
+      }
+      updateDbBadges();
+    }
+
+    function isStaffLive() {
+      return Boolean(state.sbMode && state.sbClient && state.sbSession);
+    }
+
+    function updateDbBadges() {
+      const live = state.sbMode;
+      const staffLive = isStaffLive();
+      ['navDbDot', 'formDbDot', 'dashDbDot'].forEach((id) => {
+        const el = $(id);
+        if (el) el.classList.toggle('live', live);
+      });
+      $('staffSignOutBtn').classList.toggle('hidden', !staffLive);
+      $('formDbText').textContent = live
+        ? 'Supabase Connected · Leads Save Live to Postgres'
+        : 'Demo Storage (localStorage) · Supabase Ready';
+      $('dashDbLabel').textContent = staffLive
+        ? 'Supabase Staff Live'
+        : (live ? 'Demo View (Sign In for Live)' : 'localStorage Demo');
+      $('dashNotice').innerHTML = staffLive
+        ? '<strong>Supabase Live Staff Session:</strong> Leads and members are synced directly with your Supabase Postgres database across all devices.'
+        : live
+          ? '<strong>Preview Mode Inside Dashboard:</strong> Public form leads save directly to <strong>Supabase Postgres</strong>. Sign in via <em>Supabase Staff</em> tab to view/manage live database records (protected by RLS).'
+          : '<strong>Demo Storage Active:</strong> Members and trial leads are currently saved in this browser\'s <code>localStorage</code>. Connect Supabase under <em>Export &amp; Supabase</em> (or inside <code>CONFIG</code>).';
+    }
+
+    /* =====================================================================
+       SEED & LOCAL DATA MANAGEMENT
+       ===================================================================== */
+    function defaultMembers() {
+      const d = new Date();
+      const plusDays = (n) => {
+        const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+        return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+      };
+      return [
+        {
+          id: 'mem-1',
+          name: 'Arjun Mehta',
+          phone: '9876501122',
+          planId: 'pro',
+          planName: 'Pro Transformation',
+          cycle: 'quarterly',
+          amount: 5299,
+          paymentStatus: 'Paid',
+          joinDate: plusDays(-86),
+          expiryDate: plusDays(4),
+          goal: 'Weight Loss — down 5kg so far',
+        },
+        {
+          id: 'mem-2',
+          name: 'Sneha Kapoor',
+          phone: '9811223344',
+          planId: 'basic',
+          planName: 'Classic Floor',
+          cycle: 'monthly',
+          amount: 1200,
+          paymentStatus: 'Due',
+          joinDate: plusDays(-34),
+          expiryDate: plusDays(-4),
+          goal: 'General Fitness & Cardio',
+        },
+        {
+          id: 'mem-3',
+          name: 'Rohan Nair',
+          phone: '9898765432',
+          planId: 'vip',
+          planName: 'Personal Training VIP',
+          cycle: 'yearly',
+          amount: 51999,
+          paymentStatus: 'Paid',
+          joinDate: plusDays(-42),
+          expiryDate: plusDays(323),
+          goal: 'Strength & Hypertrophy',
+        },
+      ];
+    }
+
+    function defaultLeads() {
+      return [
+        {
+          id: 'lead-1',
+          ref: 'KB-4821',
+          name: 'Priya Singh',
+          phone: '9820011223',
+          email: 'priya@example.com',
+          type: 'Free Trial',
+          goal: 'Weight Loss',
+          programs: ['HIIT / Fat Loss', 'Diet & Nutrition Plan'],
+          batch: 'Morning (5–9 AM)',
+          startDate: todayISO(),
+          planId: 'pro',
+          planName: 'Pro Transformation',
+          cycle: 'quarterly',
+          price: 5299,
+          notes: 'Looking for morning weight-loss batch with diet plan.',
+          status: 'New',
+          createdAt: new Date().toISOString(),
+        },
+      ];
+    }
+
+    function loadLocalData() {
+      try {
+        const m = JSON.parse(localStorage.getItem(STORAGE.members) || 'null');
+        state.members = Array.isArray(m) ? m : defaultMembers();
+        if (!Array.isArray(m)) localStorage.setItem(STORAGE.members, JSON.stringify(state.members));
+      } catch {
+        state.members = defaultMembers();
+      }
+      try {
+        const l = JSON.parse(localStorage.getItem(STORAGE.leads) || 'null');
+        state.leads = Array.isArray(l) ? l : defaultLeads();
+        if (!Array.isArray(l)) localStorage.setItem(STORAGE.leads, JSON.stringify(state.leads));
+      } catch {
+        state.leads = defaultLeads();
+      }
+    }
+
+    function persistLocal() {
+      localStorage.setItem(STORAGE.members, JSON.stringify(state.members));
+      localStorage.setItem(STORAGE.leads, JSON.stringify(state.leads));
+    }
+
+    async function loadFromSupabaseIfConnected() {
+      if (!isStaffLive()) return;
+      try {
+        const [mRes, lRes] = await Promise.all([
+          state.sbClient.from('kb_members').select('*').order('created_at', { ascending: false }),
+          state.sbClient.from('kb_leads').select('*').order('created_at', { ascending: false }),
+        ]);
+        if (!mRes.error && Array.isArray(mRes.data)) {
+          state.members = mRes.data.map((r) => ({
+            id: r.id,
+            name: r.name,
+            phone: r.phone,
+            planId: r.plan_id,
+            planName: r.plan_name,
+            cycle: r.billing_cycle,
+            amount: r.amount,
+            paymentStatus: r.payment_status,
+            joinDate: r.join_date,
+            expiryDate: r.expiry_date,
+            goal: r.goal || '',
+          }));
+        }
+        if (!lRes.error && Array.isArray(lRes.data)) {
+          state.leads = lRes.data.map((r) => ({
+            id: r.id,
+            ref: r.ref_code,
+            name: r.name,
+            phone: r.phone,
+            email: r.email || '',
+            type: r.request_type,
+            goal: r.primary_goal,
+            programs: r.programs || [],
+            batch: r.preferred_batch,
+            startDate: r.start_date,
+            planId: r.plan_id,
+            planName: r.plan_name,
+            cycle: r.billing_cycle,
+            price: r.quoted_price,
+            notes: r.notes || '',
+            status: r.status,
+            createdAt: r.created_at,
+          }));
+        }
+      } catch (err) {
+        console.warn('Could not read from Supabase (using local cache):', err);
+      }
+    }
+
+    /* =====================================================================
+       RENDERING: PUBLIC WEBSITE
+       ===================================================================== */
+    function hydrateBranding() {
+      document.title = `${CONFIG.GYM_NAME} — Strength, Transformation & Membership`;
+      $('brandNameNav').textContent = CONFIG.GYM_NAME;
+      $('brandTagNav').textContent = CONFIG.TAGLINE;
+      $('heroEyebrow').textContent = CONFIG.CITY_EYEBROW;
+      $('heroCardName').textContent = CONFIG.GYM_NAME;
+      $('heroAddress').textContent = CONFIG.ADDRESS;
+      $('heroTiming').textContent = CONFIG.TIMINGS;
+      $('heroPhone').textContent = CONFIG.PHONE_DISPLAY;
+      $('footerBrand').textContent = CONFIG.GYM_NAME;
+      $('footerTiming').textContent = CONFIG.TIMINGS;
+      $('footerCopy').textContent = `© ${new Date().getFullYear()} ${CONFIG.GYM_NAME}. All rights reserved.`;
+      $('cCallText').textContent = CONFIG.PHONE_DISPLAY;
+      $('cMapsText').textContent = CONFIG.ADDRESS;
+      $('pinHintVal').textContent = CONFIG.OWNER_PIN;
+
+      const defaultWaMsg = `Hi ${CONFIG.GYM_NAME}! I want to know more about membership plans and a free trial.`;
+      const waHref = waUrl(CONFIG.WHATSAPP_NUMBER, defaultWaMsg);
+      const telHref = `tel:${CONFIG.PHONE_TEL}`;
+
+      ['heroWaLink', 'cWa'].forEach((id) => ($(id).href = waHref));
+      ['heroCallLink', 'cCall'].forEach((id) => ($(id).href = telHref));
+      ['heroInstaLink', 'cInsta'].forEach((id) => ($(id).href = CONFIG.INSTAGRAM_URL));
+      ['heroMapsLink', 'cMaps'].forEach((id) => ($(id).href = CONFIG.GOOGLE_MAPS_URL));
+    }
+
+    function renderPrograms() {
+      $('programsGrid').innerHTML = CONFIG.PROGRAMS.map((p) => `
+        <article class="program-card">
+          <span class="program-num">${esc(p.num)}</span>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.desc)}</p>
+          <button type="button" class="btn btn-outline btn-sm" data-pick-goal="${esc(p.goal)}">
+            Choose This Goal →
+          </button>
+        </article>
+      `).join('');
+
+      $('programsGrid').querySelectorAll('[data-pick-goal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedGoal = btn.dataset.pickGoal;
+          renderFormChoices();
+          updateSummary();
+          $('trial').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderPlans() {
+      const cycle = CYCLES[state.billingCycle];
+      $('cycleNote').textContent = cycle.note;
+
+      document.querySelectorAll('.cycle-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cycle === state.billingCycle);
+      });
+
+      const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      $('plansGrid').innerHTML = CONFIG.PLANS.map((plan) => {
+        const price = plan.prices[state.billingCycle];
+        const eqMonthly = Math.round(price / cycle.months);
+        const saveVsMonthly = Math.max(0, plan.prices.monthly * cycle.months - price);
+        const isSelected = plan.id === state.selectedPlanId;
+
+        return `
+          <article class="plan-card ${plan.popular ? 'popular' : ''} ${isSelected ? 'selected' : ''}">
+            ${plan.popular ? '<span class="popular-pill">Most Popular</span>' : ''}
+            <h3>${esc(plan.name)}</h3>
+            <p class="plan-tagline">${esc(plan.tagline)}</p>
+            <div class="plan-price-row">
+              <div>
+                <span class="plan-price">${fmtMoney(price)}</span>
+                <span class="plan-unit">${cycle.short}</span>
+              </div>
+              <p class="plan-meta-line">
+                <span>${fmtMoney(eqMonthly)}/mo effective</span>
+                ${saveVsMonthly > 0 ? `<span class="save-chip">Save ${fmtMoney(saveVsMonthly)}</span>` : ''}
+              </p>
+            </div>
+            <ul class="plan-features">
+              ${plan.features.map((f) => `<li>${checkIcon}<span>${esc(f)}</span></li>`).join('')}
+            </ul>
+            <button type="button" class="btn ${plan.popular ? 'btn-primary' : 'btn-dark'} btn-block" data-select-plan="${plan.id}">
+              ${isSelected ? 'Selected Plan ✓' : `Choose ${esc(plan.name)}`}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      $('plansGrid').querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedPlanId = btn.dataset.selectPlan;
+          renderPlans();
+          renderFormChoices();
+          updateSummary();
+          $('trial').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderFormChoices() {
+      // Goals
+      $('goalChoices').innerHTML = CONFIG.GOALS.map((g) => `
+        <button type="button" class="choice-card ${state.selectedGoal === g ? 'active' : ''}" data-goal="${esc(g)}">${esc(g)}</button>
+      `).join('');
+      $('goalChoices').querySelectorAll('[data-goal]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.selectedGoal = b.dataset.goal;
+          renderFormChoices();
+          updateSummary();
+        });
+      });
+
+      // Multi-select program chips
+      $('programChips').innerHTML = CONFIG.PROGRAM_CHIPS.map((c) => `
+        <button type="button" class="chip ${state.selectedPrograms.includes(c) ? 'active' : ''}" data-chip="${esc(c)}">${esc(c)}</button>
+      `).join('');
+      $('programChips').querySelectorAll('[data-chip]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const val = b.dataset.chip;
+          if (state.selectedPrograms.includes(val)) {
+            state.selectedPrograms = state.selectedPrograms.filter((x) => x !== val);
+          } else {
+            state.selectedPrograms.push(val);
+          }
+          renderFormChoices();
+          updateSummary();
+        });
+      });
+
+      // Billing cycle choices in form
+      $('formCycleChoices').innerHTML = Object.values(CYCLES).map((c) => {
+        const plan = getPlan(state.selectedPlanId);
+        const save = Math.max(0, plan.prices.monthly * c.months - plan.prices[c.id]);
+        return `
+          <button type="button" class="choice-card ${state.billingCycle === c.id ? 'active' : ''}" data-fcycle="${c.id}">
+            ${c.label}
+            <small>${save > 0 ? `Save ${fmtMoney(save)}` : 'Flexible'}</small>
+          </button>
+        `;
+      }).join('');
+      $('formCycleChoices').querySelectorAll('[data-fcycle]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.billingCycle = b.dataset.fcycle;
+          renderPlans();
+          renderFormChoices();
+          updateSummary();
+        });
+      });
+
+      // Plan choices in form
+      $('formPlanChoices').innerHTML = CONFIG.PLANS.map((p) => {
+        const price = p.prices[state.billingCycle];
+        return `
+          <button type="button" class="choice-card ${state.selectedPlanId === p.id ? 'active' : ''}" data-fplan="${p.id}">
+            ${esc(p.name)}
+            <small>${fmtMoney(price)} ${CYCLES[state.billingCycle].short}</small>
+          </button>
+        `;
+      }).join('');
+      $('formPlanChoices').querySelectorAll('[data-fplan]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.selectedPlanId = b.dataset.fplan;
+          renderPlans();
+          renderFormChoices();
+          updateSummary();
+        });
+      });
+    }
+
+    function updateSummary() {
+      const plan = getPlan(state.selectedPlanId);
+      const cycle = CYCLES[state.billingCycle];
+      const price = plan.prices[cycle.id];
+      const eqMo = Math.round(price / cycle.months);
+      const save = Math.max(0, plan.prices.monthly * cycle.months - price);
+      const start = $('fStart').value || todayISO();
+      const expiry = addMonthsISO(start, cycle.months);
+
+      $('sumCycleBadge').textContent = cycle.label;
+      $('sumPlanName').textContent = plan.name;
+      $('sumMonthlyEq').textContent = `${fmtMoney(eqMo)}/month effective`;
+      $('sumPrice').textContent = fmtMoney(price);
+      $('sumGoal').textContent = state.selectedGoal;
+      $('sumPrograms').textContent = state.selectedPrograms.length ? state.selectedPrograms.join(', ') : 'General Floor';
+      $('sumBatch').textContent = $('fBatch').value;
+      $('sumExpiry').textContent = fmtDate(expiry);
+      $('sumSaveRow').classList.toggle('hidden', save <= 0);
+      $('sumSavings').textContent = `${fmtMoney(save)} saved`;
+    }
+
+    /* =====================================================================
+       LEAD FORM SUBMIT + WHATSAPP MESSAGE
+       ===================================================================== */
+    async function handleLeadSubmit(e) {
+      e.preventDefault();
+      $('errName').textContent = '';
+      $('errPhone').textContent = '';
+
+      const name = $('fName').value.trim();
+      const phone = $('fPhone').value.trim();
+      if (name.length < 2) {
+        $('errName').textContent = 'Please enter your full name.';
+        $('fName').focus();
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 8) {
+        $('errPhone').textContent = 'Please enter a valid WhatsApp / phone number.';
+        $('fPhone').focus();
+        return;
+      }
+
+      const plan = getPlan(state.selectedPlanId);
+      const cycle = CYCLES[state.billingCycle];
+      const price = plan.prices[cycle.id];
+      const ref = `KB-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const lead = {
+        id: `lead-${Date.now()}`,
+        ref,
+        name,
+        phone,
+        email: $('fEmail').value.trim(),
+        type: $('fType').value,
+        goal: state.selectedGoal,
+        programs: [...state.selectedPrograms],
+        batch: $('fBatch').value,
+        startDate: $('fStart').value || todayISO(),
+        planId: plan.id,
+        planName: plan.name,
+        cycle: cycle.id,
+        price,
+        notes: $('fNotes').value.trim(),
+        status: 'New',
+        createdAt: new Date().toISOString(),
+      };
+
+      let savedMode = 'localStorage';
+      if (state.sbMode && state.sbClient) {
+        try {
+          const { error } = await state.sbClient.from('kb_leads').insert([{
+            ref_code: lead.ref,
+            name: lead.name,
+            phone: lead.phone,
+            email: lead.email || null,
+            request_type: lead.type,
+            primary_goal: lead.goal,
+            programs: lead.programs,
+            preferred_batch: lead.batch,
+            start_date: lead.startDate,
+            plan_id: lead.planId,
+            plan_name: lead.planName,
+            billing_cycle: lead.cycle,
+            quoted_price: lead.price,
+            notes: lead.notes || null,
+            status: lead.status,
+          }]);
+          if (error) throw error;
+          savedMode = 'Supabase';
+        } catch (err) {
+          console.warn('Supabase insert error, falling back to localStorage:', err);
+          toast('Supabase error — saved locally in this browser.');
+        }
+      }
+
+      state.leads.unshift(lead);
+      persistLocal();
+
+      // Build WhatsApp message
+      const waMsg = [
+        `Hi ${CONFIG.GYM_NAME}! 👋`,
+        `I just submitted a *${lead.type}* request.`,
+        ``,
+        `*Ref:* ${lead.ref}`,
+        `*Name:* ${lead.name}`,
+        `*Phone:* ${lead.phone}`,
+        `*Goal:* ${lead.goal}`,
+        lead.programs.length ? `*Programs:* ${lead.programs.join(', ')}` : null,
+        `*Plan:* ${lead.planName} (${cycle.label} — ${fmtMoney(lead.price)})`,
+        `*Preferred Batch:* ${lead.batch}`,
+        lead.notes ? `*Notes:* ${lead.notes}` : null,
+        ``,
+        `Please share next steps / confirm my slot!`,
+      ].filter((line) => line !== null).join('\n');
+
+      $('succName').textContent = lead.name.split(' ')[0];
+      $('succModeText').textContent = savedMode === 'Supabase'
+        ? `Saved directly to Supabase Postgres (Ref ${lead.ref}). Tap below to send on WhatsApp.`
+        : `Saved in browser localStorage (demo mode, Ref ${lead.ref}). Open Owner Dashboard → Trial Leads to view it.`;
+      $('succMeta').innerHTML = `
+        <div><span>Reference</span><strong>${esc(lead.ref)}</strong></div>
+        <div><span>Plan &amp; Cycle</span><strong>${esc(lead.planName)} · ${cycle.label}</strong></div>
+        <div><span>Price</span><strong>${fmtMoney(lead.price)}</strong></div>
+        <div><span>Goal</span><strong>${esc(lead.goal)}</strong></div>
+      `;
+      $('waPreview').textContent = waMsg;
+      $('sendWaBtn').href = waUrl(CONFIG.WHATSAPP_NUMBER, waMsg);
+
+      $('successBox').classList.remove('hidden');
+      $('formLayout').classList.add('hidden');
+      $('trial').scrollIntoView({ behavior: 'smooth' });
+      toast('Lead saved! WhatsApp message ready.');
+    }
+
+    /* =====================================================================
+       OWNER DASHBOARD (PIN 1234)
+       ===================================================================== */
+    function openPinOrDashboard() {
+      $('mobileDrawer').classList.add('hidden');
+      if (state.dashUnlocked) {
+        openDashboard();
+      } else {
+        $('pinInput').value = '';
+        $('pinError').textContent = '';
+        $('pinModal').classList.remove('hidden');
+        setTimeout(() => $('pinInput').focus(), 80);
+      }
+    }
+
+    async function openDashboard() {
+      $('pinModal').classList.add('hidden');
+      $('dashboardShell').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (state.sbMode) await loadFromSupabaseIfConnected();
+      renderDashboard();
+      const sb = getSbConfig();
+      $('sbUrlInput').value = sb ? sb.url : '';
+      $('sbKeyInput').value = sb ? sb.key : '';
+    }
+
+    function closeDashboard() {
+      $('dashboardShell').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function getMemberStatus(m) {
+      const diff = daysUntil(m.expiryDate);
+      if (diff < 0) return { key: 'expired', label: `Expired ${Math.abs(diff)}d ago`, cls: 'pill-expired', diff };
+      if (diff <= 7) return { key: 'soon', label: diff === 0 ? 'Expires Today' : `Expires in ${diff}d`, cls: 'pill-soon', diff };
+      return { key: 'active', label: `Active · ${diff}d left`, cls: 'pill-active', diff };
+    }
+
+    function reminderMessage(m) {
+      const st = getMemberStatus(m);
+      if (st.key === 'expired') {
+        return `Hi ${m.name}, your ${CONFIG.GYM_NAME} ${m.planName} (${CYCLES[m.cycle]?.label || m.cycle}) membership expired on ${fmtDate(m.expiryDate)}. Fee: ${fmtMoney(m.amount)}. Please renew to continue your workouts smoothly! 💪`;
+      }
+      if (st.key === 'soon') {
+        return `Hi ${m.name}, friendly reminder from ${CONFIG.GYM_NAME}! Your ${m.planName} plan is expiring on ${fmtDate(m.expiryDate)} (${st.label}). Renewal amount: ${fmtMoney(m.amount)}. Reply here to renew easily.`;
+      }
+      if (m.paymentStatus !== 'Paid') {
+        return `Hi ${m.name}, reminder from ${CONFIG.GYM_NAME}: your fee of ${fmtMoney(m.amount)} for ${m.planName} (${CYCLES[m.cycle]?.label || m.cycle}) is currently marked *${m.paymentStatus}*. Please clear at the desk or via UPI. Thank you!`;
+      }
+      return `Hi ${m.name}, hope your workouts at ${CONFIG.GYM_NAME} are going great! Your ${m.planName} plan is active until ${fmtDate(m.expiryDate)}. Let us know if you need any coaching help!`;
+    }
+
+    function renderDashboard() {
+      const activeCount = state.members.filter((m) => daysUntil(m.expiryDate) >= 0).length;
+      const soonCount = state.members.filter((m) => { const d = daysUntil(m.expiryDate); return d >= 0 && d <= 7; }).length;
+      const expiredCount = state.members.filter((m) => daysUntil(m.expiryDate) < 0).length;
+      const totalRev = state.members.filter((m) => m.paymentStatus === 'Paid').reduce((s, m) => s + Number(m.amount || 0), 0);
+
+      $('dashKpis').innerHTML = `
+        <div class="kpi good"><span>Active Members</span><strong>${activeCount}</strong></div>
+        <div class="kpi warn"><span>Expiring ≤ 7 Days</span><strong>${soonCount}</strong></div>
+        <div class="kpi danger"><span>Expired</span><strong>${expiredCount}</strong></div>
+        <div class="kpi"><span>Trial Leads</span><strong>${state.leads.length}</strong></div>
+        <div class="kpi"><span>Collected Fees</span><strong>${fmtMoney(totalRev)}</strong></div>
+      `;
+
+      renderMembersTable();
+      renderLeadsTable();
+    }
+
+    function renderMembersTable() {
+      const q = $('memberSearch').value.trim().toLowerCase();
+      const filter = $('memberFilter').value;
+
+      const rows = state.members.filter((m) => {
+        const st = getMemberStatus(m);
+        if (filter === 'active' && st.key !== 'active') return false;
+        if (filter === 'soon' && st.key !== 'soon') return false;
+        if (filter === 'expired' && st.key !== 'expired') return false;
+        if (filter === 'due' && m.paymentStatus === 'Paid') return false;
+        if (!q) return true;
+        return [m.name, m.phone, m.planName, m.cycle, m.goal].join(' ').toLowerCase().includes(q);
+      });
+
+      if (!rows.length) {
+        $('membersTbody').innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:32px">No matching members found. Click <strong>+ Add Member</strong> to add one.</td></tr>`;
+        return;
+      }
+
+      $('membersTbody').innerHTML = rows.map((m) => {
+        const st = getMemberStatus(m);
+        const payCls = m.paymentStatus === 'Paid' ? 'pill-active' : 'pill-due';
+        return `
+          <tr>
+            <td>
+              <span class="cell-main">${esc(m.name)}</span>
+              <span class="cell-sub">${esc(m.phone)}${m.goal ? ` · ${esc(m.goal)}` : ''}</span>
+            </td>
+            <td>
+              <span class="cell-main">${esc(m.planName)}</span>
+              <span class="pill pill-cycle">${esc(m.cycle)}</span>
+            </td>
+            <td>
+              <span class="cell-main">${fmtMoney(m.amount)}</span>
+              <span class="pill ${payCls}">${esc(m.paymentStatus)}</span>
+            </td>
+            <td>
+              <span class="pill ${st.cls}">${esc(st.label)}</span>
+              <span class="cell-sub" style="margin-top:4px">Exp: ${fmtDate(m.expiryDate)}</span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <a class="btn btn-wa btn-xs" href="${waUrl(m.phone, reminderMessage(m))}" target="_blank" rel="noopener">WhatsApp</a>
+                <button type="button" class="btn btn-outline btn-xs" data-renew="${esc(m.id)}">Renew</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-edit="${esc(m.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-xs" data-del-member="${esc(m.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      $('membersTbody').querySelectorAll('[data-edit]').forEach((b) => {
+        b.addEventListener('click', () => openMemberModal(b.dataset.edit));
+      });
+      $('membersTbody').querySelectorAll('[data-renew]').forEach((b) => {
+        b.addEventListener('click', () => renewMember(b.dataset.renew));
+      });
+      $('membersTbody').querySelectorAll('[data-del-member]').forEach((b) => {
+        b.addEventListener('click', () => deleteMember(b.dataset.delMember));
+      });
+    }
+
+    function renderLeadsTable() {
+      const q = $('leadSearch').value.trim().toLowerCase();
+      const filter = $('leadFilter').value;
+
+      const rows = state.leads.filter((l) => {
+        if (filter !== 'all' && l.status !== filter) return false;
+        if (!q) return true;
+        return [l.name, l.phone, l.goal, l.planName, l.ref, ...(l.programs || [])].join(' ').toLowerCase().includes(q);
+      });
+
+      if (!rows.length) {
+        $('leadsTbody').innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:32px">No leads match this filter yet.</td></tr>`;
+        return;
+      }
+
+      $('leadsTbody').innerHTML = rows.map((l) => {
+        const msg = `Hi ${l.name}! Thanks for contacting ${CONFIG.GYM_NAME} (${l.type}). We saw your goal is *${l.goal}* and you checked out *${l.planName} (${l.cycle})*. Would you like to visit during the ${l.batch} slot? 💪`;
+        return `
+          <tr>
+            <td>
+              <span class="cell-main">${esc(l.name)}</span>
+              <span class="cell-sub">${esc(l.phone)} · ${esc(l.ref || '')}</span>
+            </td>
+            <td>
+              <span class="cell-main">${esc(l.goal)}</span>
+              <span class="cell-sub">${esc((l.programs || []).join(', ') || 'General')}</span>
+            </td>
+            <td>
+              <span class="cell-main">${esc(l.planName)}</span>
+              <span class="cell-sub">${esc(l.cycle)} · ${fmtMoney(l.price)}</span>
+            </td>
+            <td>
+              <span class="cell-sub" style="margin-bottom:5px">${esc(l.batch)}</span>
+              <select data-lead-status="${esc(l.id)}" style="padding:5px 8px;font-size:0.78rem;width:auto">
+                ${['New', 'Contacted', 'Trial Done', 'Joined', 'Lost'].map((s) => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <div class="row-actions">
+                <a class="btn btn-wa btn-xs" href="${waUrl(l.phone, msg)}" target="_blank" rel="noopener">WhatsApp</a>
+                <button type="button" class="btn btn-outline btn-xs" data-convert="${esc(l.id)}">Convert</button>
+                <button type="button" class="btn btn-danger btn-xs" data-del-lead="${esc(l.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      $('leadsTbody').querySelectorAll('[data-lead-status]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const id = sel.dataset.leadStatus;
+          const lead = state.leads.find((x) => x.id === id);
+          if (!lead) return;
+          lead.status = sel.value;
+          persistLocal();
+          if (isStaffLive()) {
+            await state.sbClient.from('kb_leads').update({ status: lead.status }).eq('id', id);
+          }
+          toast('Lead status updated.');
+        });
+      });
+
+      $('leadsTbody').querySelectorAll('[data-convert]').forEach((btn) => {
+        btn.addEventListener('click', () => convertLeadToMember(btn.dataset.convert));
+      });
+
+      $('leadsTbody').querySelectorAll('[data-del-lead]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delLead;
+          if (!confirm('Delete this trial lead?')) return;
+          state.leads = state.leads.filter((x) => x.id !== id);
+          persistLocal();
+          if (isStaffLive()) {
+            await state.sbClient.from('kb_leads').delete().eq('id', id);
+          }
+          renderDashboard();
+          toast('Lead deleted.');
+        });
+      });
+    }
+
+    /* =====================================================================
+       MEMBER CRUD
+       ===================================================================== */
+    function populateMemberPlanOptions() {
+      $('mPlan').innerHTML = CONFIG.PLANS.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    }
+
+    function autoFillMemberPriceAndExpiry() {
+      const plan = getPlan($('mPlan').value);
+      const cycle = CYCLES[$('mCycle').value] || CYCLES.monthly;
+      $('mAmount').value = plan.prices[cycle.id];
+      const join = $('mJoin').value || todayISO();
+      $('mExpiry').value = addMonthsISO(join, cycle.months);
+    }
+
+    function openMemberModal(id = '') {
+      populateMemberPlanOptions();
+      const existing = id ? state.members.find((m) => m.id === id) : null;
+      $('memberModalTitle').textContent = existing ? 'Edit Member' : 'Add Member';
+      $('mId').value = existing ? existing.id : '';
+      $('mName').value = existing ? existing.name : '';
+      $('mPhone').value = existing ? existing.phone : '';
+      $('mPlan').value = existing ? existing.planId : 'pro';
+      $('mCycle').value = existing ? existing.cycle : 'quarterly';
+      $('mAmount').value = existing ? existing.amount : getPlan('pro').prices.quarterly;
+      $('mPayment').value = existing ? existing.paymentStatus : 'Paid';
+      $('mJoin').value = existing ? existing.joinDate : todayISO();
+      $('mExpiry').value = existing ? existing.expiryDate : addMonthsISO(todayISO(), 3);
+      $('mGoal').value = existing ? existing.goal || '' : '';
+      $('memberModal').classList.remove('hidden');
+    }
+
+    function convertLeadToMember(leadId) {
+      const lead = state.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      lead.status = 'Joined';
+      persistLocal();
+      openMemberModal('');
+      $('mName').value = lead.name;
+      $('mPhone').value = lead.phone;
+      $('mPlan').value = lead.planId || 'pro';
+      $('mCycle').value = lead.cycle || 'quarterly';
+      $('mJoin').value = lead.startDate || todayISO();
+      $('mGoal').value = lead.goal || '';
+      autoFillMemberPriceAndExpiry();
+      toast('Pre-filled from trial lead — click Save Member!');
+    }
+
+    async function saveMemberForm(e) {
+      e.preventDefault();
+      const existingId = $('mId').value;
+      const plan = getPlan($('mPlan').value);
+      const member = {
+        id: existingId || `mem-${Date.now()}`,
+        name: $('mName').value.trim(),
+        phone: $('mPhone').value.trim(),
+        planId: plan.id,
+        planName: plan.name,
+        cycle: $('mCycle').value,
+        amount: Number($('mAmount').value || 0),
+        paymentStatus: $('mPayment').value,
+        joinDate: $('mJoin').value || todayISO(),
+        expiryDate: $('mExpiry').value || addMonthsISO(todayISO(), 1),
+        goal: $('mGoal').value.trim(),
+      };
+
+      if (existingId) {
+        state.members = state.members.map((m) => (m.id === existingId ? member : m));
+        if (isStaffLive()) {
+          await state.sbClient.from('kb_members').update({
+            name: member.name, phone: member.phone, plan_id: member.planId,
+            plan_name: member.planName, billing_cycle: member.cycle,
+            amount: member.amount, payment_status: member.paymentStatus,
+            join_date: member.joinDate, expiry_date: member.expiryDate, goal: member.goal,
+          }).eq('id', existingId);
+        }
+      } else {
+        state.members.unshift(member);
+        if (isStaffLive()) {
+          const { data } = await state.sbClient.from('kb_members').insert([{
+            name: member.name, phone: member.phone, plan_id: member.planId,
+            plan_name: member.planName, billing_cycle: member.cycle,
+            amount: member.amount, payment_status: member.paymentStatus,
+            join_date: member.joinDate, expiry_date: member.expiryDate, goal: member.goal,
+          }]).select('id').single();
+          if (data?.id) member.id = data.id;
+        }
+      }
+
+      persistLocal();
+      $('memberModal').classList.add('hidden');
+      renderDashboard();
+      toast(existingId ? 'Member updated.' : 'Member added!');
+    }
+
+    async function renewMember(id) {
+      const m = state.members.find((x) => x.id === id);
+      if (!m) return;
+      const cycle = CYCLES[m.cycle] || CYCLES.monthly;
+      const base = daysUntil(m.expiryDate) > 0 ? m.expiryDate : todayISO();
+      m.expiryDate = addMonthsISO(base, cycle.months);
+      m.paymentStatus = 'Paid';
+      persistLocal();
+      if (isStaffLive()) {
+        await state.sbClient.from('kb_members').update({ expiry_date: m.expiryDate, payment_status: 'Paid' }).eq('id', id);
+      }
+      renderDashboard();
+      toast(`Renewed ${m.name} until ${fmtDate(m.expiryDate)}.`);
+    }
+
+    async function deleteMember(id) {
+      if (!confirm('Delete this member record?')) return;
+      state.members = state.members.filter((x) => x.id !== id);
+      persistLocal();
+      if (isStaffLive()) {
+        await state.sbClient.from('kb_members').delete().eq('id', id);
+      }
+      renderDashboard();
+      toast('Member deleted.');
+    }
+
+    /* =====================================================================
+       CSV EXPORT
+       ===================================================================== */
+    function downloadCSV(filename, headers, rows) {
+      const escCell = (v) => {
+        const s = String(v ?? '');
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const csv = [headers, ...rows].map((r) => r.map(escCell).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportMembersCSV() {
+      downloadCSV(
+        `kb-members-${todayISO()}.csv`,
+        ['Name', 'Phone', 'Plan', 'Billing Cycle', 'Amount', 'Payment Status', 'Join Date', 'Expiry Date', 'Goal'],
+        state.members.map((m) => [m.name, m.phone, m.planName, m.cycle, m.amount, m.paymentStatus, m.joinDate, m.expiryDate, m.goal])
+      );
+      toast('Members CSV downloaded.');
+    }
+
+    function exportLeadsCSV() {
+      downloadCSV(
+        `kb-trial-leads-${todayISO()}.csv`,
+        ['Ref', 'Name', 'Phone', 'Email', 'Type', 'Goal', 'Programs', 'Plan', 'Billing Cycle', 'Quoted Price', 'Batch', 'Status', 'Notes', 'Created'],
+        state.leads.map((l) => [l.ref, l.name, l.phone, l.email, l.type, l.goal, (l.programs || []).join('; '), l.planName, l.cycle, l.price, l.batch, l.status, l.notes, l.createdAt])
+      );
+      toast('Trial Leads CSV downloaded.');
+    }
+
+    /* =====================================================================
+       BOOT & EVENT BINDING
+       ===================================================================== */
+    async function boot() {
+      loadLocalData();
+      hydrateBranding();
+      $('fStart').value = todayISO();
+
+      renderPrograms();
+      renderPlans();
+      renderFormChoices();
+      updateSummary();
+
+      await initSupabase();
+
+      // Mobile nav
+      $('menuToggle').addEventListener('click', () => {
+        $('mobileDrawer').classList.toggle('hidden');
+      });
+      $('mobileDrawer').querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => $('mobileDrawer').classList.add('hidden'));
+      });
+
+      // Pricing toggle
+      document.querySelectorAll('.cycle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.billingCycle = btn.dataset.cycle;
+          renderPlans();
+          renderFormChoices();
+          updateSummary();
+        });
+      });
+
+      // Form events
+      $('fBatch').addEventListener('change', updateSummary);
+      $('fStart').addEventListener('change', updateSummary);
+      $('leadForm').addEventListener('submit', handleLeadSubmit);
+      $('resetFormBtn').addEventListener('click', () => {
+        $('leadForm').reset();
+        $('fStart').value = todayISO();
+        $('successBox').classList.add('hidden');
+        $('formLayout').classList.remove('hidden');
+        updateSummary();
+      });
+
+      // Owner Dashboard entry points
+      ['navOwnerBtn', 'mobileOwnerBtn', 'footerOwnerBtn', 'openDashAfterSubmit'].forEach((id) => {
+        $(id).addEventListener('click', openPinOrDashboard);
+      });
+      $('pinCancelBtn').addEventListener('click', () => $('pinModal').classList.add('hidden'));
+      $('staffCancelBtn').addEventListener('click', () => $('pinModal').classList.add('hidden'));
+      document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const mode = tab.dataset.authMode;
+          document.querySelectorAll('[data-auth-mode]').forEach((t) => t.classList.toggle('active', t === tab));
+          $('pinForm').classList.toggle('hidden', mode !== 'pin');
+          $('staffLoginForm').classList.toggle('hidden', mode !== 'staff');
+          $('pinError').textContent = '';
+          $('staffLoginError').textContent = '';
+        });
+      });
+      $('pinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if ($('pinInput').value.trim() === String(CONFIG.OWNER_PIN)) {
+          state.dashUnlocked = true;
+          state.dashMode = isStaffLive() ? 'staff' : 'pin';
+          openDashboard();
+        } else {
+          $('pinError').textContent = 'Incorrect PIN. Try again.';
+          $('pinInput').select();
+        }
+      });
+      $('staffLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('staffLoginError').textContent = '';
+        if (!state.sbMode || !state.sbClient) {
+          $('staffLoginError').textContent = 'Supabase is not connected yet.';
+          return;
+        }
+        const email = $('staffEmail').value.trim();
+        const password = $('staffPassword').value;
+        $('staffLoginBtn').disabled = true;
+        try {
+          const { data, error } = await state.sbClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          state.sbSession = data.session;
+          state.dashUnlocked = true;
+          state.dashMode = 'staff';
+          updateDbBadges();
+          openDashboard();
+          toast('Signed in to live Supabase database!');
+        } catch (err) {
+          $('staffLoginError').textContent = err.message || 'Sign-in failed. Check credentials.';
+        } finally {
+          $('staffLoginBtn').disabled = false;
+        }
+      });
+      $('staffSignOutBtn').addEventListener('click', async () => {
+        if (state.sbClient) await state.sbClient.auth.signOut();
+        state.sbSession = null;
+        state.dashUnlocked = false;
+        state.dashMode = 'pin';
+        updateDbBadges();
+        closeDashboard();
+        loadLocalData();
+        toast('Signed out of Supabase staff session.');
+      });
+      $('closeDashBtn').addEventListener('click', closeDashboard);
+
+      // Dashboard tabs
+      document.querySelectorAll('.dash-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.dash-tab').forEach((t) => t.classList.toggle('active', t === tab));
+          $('tabMembers').classList.toggle('hidden', target !== 'members');
+          $('tabLeads').classList.toggle('hidden', target !== 'leads');
+          $('tabExport').classList.toggle('hidden', target !== 'export');
+        });
+      });
+
+      // Filters
+      $('memberSearch').addEventListener('input', renderMembersTable);
+      $('memberFilter').addEventListener('change', renderMembersTable);
+      $('leadSearch').addEventListener('input', renderLeadsTable);
+      $('leadFilter').addEventListener('change', renderLeadsTable);
+
+      // Member modal
+      $('addMemberBtn').addEventListener('click', () => openMemberModal(''));
+      ['closeMemberModalBtn', 'cancelMemberBtn'].forEach((id) => {
+        $(id).addEventListener('click', () => $('memberModal').classList.add('hidden'));
+      });
+      ['mPlan', 'mCycle', 'mJoin'].forEach((id) => {
+        $(id).addEventListener('change', autoFillMemberPriceAndExpiry);
+      });
+      $('memberForm').addEventListener('submit', saveMemberForm);
+
+      // Exports & demo reset
+      ['exportMembersBtn', 'exportMembersBtnTop'].forEach((id) => $(id).addEventListener('click', exportMembersCSV));
+      ['exportLeadsBtn', 'exportLeadsBtnTop'].forEach((id) => $(id).addEventListener('click', exportLeadsCSV));
+      $('seedDemoBtn').addEventListener('click', () => {
+        if (!confirm('Restore sample demo members and leads?')) return;
+        state.members = defaultMembers();
+        state.leads = defaultLeads();
+        persistLocal();
+        renderDashboard();
+        toast('Sample demo data restored.');
+      });
+
+      // Supabase connect inside dashboard
+      $('sbForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = $('sbUrlInput').value.trim().replace(/\/+$/, '');
+        const key = $('sbKeyInput').value.trim();
+        if (!url || !key) {
+          $('sbMsg').style.color = '#f87171';
+          $('sbMsg').textContent = 'Enter both Project URL and public anon key.';
+          return;
+        }
+        localStorage.setItem(STORAGE.sb, JSON.stringify({ url, key }));
+        await initSupabase();
+        await loadFromSupabaseIfConnected();
+        renderDashboard();
+        $('sbMsg').style.color = state.sbMode ? 'var(--success)' : '#f87171';
+        $('sbMsg').textContent = state.sbMode ? 'Connected to Supabase! Refreshing records...' : 'Could not connect. Check URL and key.';
+      });
+      $('sbClearBtn').addEventListener('click', async () => {
+        localStorage.removeItem(STORAGE.sb);
+        $('sbUrlInput').value = '';
+        $('sbKeyInput').value = '';
+        await initSupabase();
+        loadLocalData();
+        renderDashboard();
+        $('sbMsg').style.color = 'var(--muted)';
+        $('sbMsg').textContent = 'Switched back to localStorage demo mode.';
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>
